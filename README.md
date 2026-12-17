@@ -4,7 +4,7 @@ A standalone, read-only speed and battery display for Rokid AI Glasses (with dis
 
 ## Install and use
 
-- Install the signed APK through Hi Rokid Toolbox. Version 0.1.2 can replace 0.1.1 in place, preserving the saved VIN and existing vehicle key.
+- Install the signed APK through Hi Rokid Toolbox. Version 0.1.3 can replace earlier builds in place, preserving the saved VIN and existing vehicle key.
 - The HUD auto-connects when opened with a saved VIN and key. Tap **Menu**, slide the temple forward/back one item at a time, and tap to select. **Back** or **Close Menu** closes the panel without disconnecting; **Stop HUD** ends the connection. **Start HUD** retries manually.
 - First setup: choose **Scan VIN QR**. On iPhone, the local shortcut **Text** (17-character VIN) → **Generate QR Code** → **Quick Look** makes a scannable QR. Or use **Enter VIN** with a Bluetooth keyboard.
 - In an awake, parked car, choose **Pair read-only key**, then tap the authorized key card at the console and approve when prompted. The app requests Tesla's **Vehicle Monitor** role, not Driver or Owner. Choose **Start HUD** after first-time pairing.
@@ -29,3 +29,5 @@ Use Linux, JDK 21, Go 1.24.11, Android API 35 and Android Build Tools 35.x, Ecli
 - On-device regression: install over 0.1.1; launch while parked; check automatic speed/battery; verify the menu starts collapsed, both slide directions move one item, tap selects once, and Back closes the menu without disconnecting.
 
 Physical 0.1.1 test confirmed pairing, speed, and battery. Host checks cover 0.1.2; the updated menu, icon and auto-connect still need a glasses test.
+
+In 0.1.3 the collapsed overlay sits lower, with a 20% shorter outlined Menu button and the status immediately above it. Expanded menu layout and Bluetooth behavior are unchanged.

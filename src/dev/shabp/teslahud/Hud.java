@@ -178,13 +178,18 @@ public class Hud extends Activity {
    super.onDraw(root);Canvas c=root;float scale=Math.min(getWidth()/480f,getHeight()/640f);c.save();c.translate((getWidth()-480*scale)/2,(getHeight()-640*scale)/2);c.scale(scale,scale);
    long now=SystemClock.elapsedRealtime();boolean live=lastSpeed>0&&now-lastSpeed<2800&&!Float.isNaN(speed);
    boolean batt=lastBattery>0&&now-lastBattery<55000&&!Float.isNaN(battery);
-   txt(c,live?Integer.toString(Math.round(speed)):"—",179,200,72,green,true);
-   txt(c,"km/h",179,227,17,green,false);
-   txt(c,batt?Math.round(battery)+"%":"—",325,190,35,green,true);
-   txt(c,"BATTERY",325,218,15,green,false);
-   String s=msg;int i=0;float yy=273;
-   while(s.length()>35&&i<2){int j=s.lastIndexOf(' ',35);if(j<6)j=35;txt(c,s.substring(0,j),240,yy,15,green,false);s=s.substring(j).trim();yy+=19;i++;}
-   if(!s.isEmpty())txt(c,s.length()>38?s.substring(0,35)+"…":s,240,yy,15,green,false);
+   String s=msg;
+   List<String> statusLines=new ArrayList<>(3);
+   while(s.length()>35&&statusLines.size()<2){int j=s.lastIndexOf(' ',35);if(j<6)j=35;statusLines.add(s.substring(0,j));s=s.substring(j).trim();}
+   if(!s.isEmpty())statusLines.add(s.length()>38?s.substring(0,35)+"…":s);
+   // Keep the collapsed Menu fixed. Wrap longer diagnostics upward without overlap.
+   float statusY=menu.open?273:527-19*Math.max(0,statusLines.size()-1);
+   float readoutShift=menu.open?0:statusY-266;
+   txt(c,live?Integer.toString(Math.round(speed)):"—",179,200+readoutShift,72,green,true);
+   txt(c,"km/h",179,227+readoutShift,17,green,false);
+   txt(c,batt?Math.round(battery)+"%":"—",325,190+readoutShift,35,green,true);
+   txt(c,"BATTERY",325,218+readoutShift,15,green,false);
+   for(String line:statusLines){txt(c,line,240,statusY,15,green,false);statusY+=19;}
    if(menu.open){
     for(int j=0;j<entries.length;j++){
      float y=345+j*29;if(j==menu.selected){p.setColor(green);c.drawRoundRect(116,y-20,364,y+6,7,7,p);}
@@ -193,9 +198,9 @@ public class Hud extends Activity {
     txt(c,vin.isEmpty()?"NO VIN":"VIN •••• "+vin.substring(vin.length()-4),240,519,14,green,false);
    }else{
     p.setColor(green);p.setStrokeWidth(2);p.setStyle(Paint.Style.STROKE);
-    c.drawRoundRect(181,346,299,384,8,8,p);
+    c.drawRoundRect(181,537,299,567.4f,7,7,p);
     p.setStyle(Paint.Style.FILL);
-    txt(c,"Menu",240,371,18,green,false);
+    txt(c,"Menu",240,558,18,green,false);
    }
    c.restore();
   }

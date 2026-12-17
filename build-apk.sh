@@ -28,8 +28,8 @@ if [ ! -s private/key.p12 ]; then
   openssl rand -hex 20 > private/pass
   keytool -genkeypair -alias tesla-rokid -keyalg EC -groupname secp256r1 -validity 10000 -dname "CN=ShaBP Labs Tesla HUD Test" -storetype PKCS12 -keystore private/key.p12 -storepass:file private/pass
 fi
-"$sdk/apksigner" sign --ks private/key.p12 --ks-key-alias tesla-rokid --ks-pass file:private/pass --out out/Tesla-HUD-Rokid-v0.1.2.apk build/aligned.apk
-"$sdk/apksigner" verify --verbose --print-certs out/Tesla-HUD-Rokid-v0.1.2.apk
-"$sdk/zipalign" -c 4 out/Tesla-HUD-Rokid-v0.1.2.apk
-"$sdk/aapt" dump badging out/Tesla-HUD-Rokid-v0.1.2.apk | grep -E '^package:|^sdkVersion|^targetSdkVersion|^uses-permission|^native-code|^launchable-activity'
-sha256sum out/Tesla-HUD-Rokid-v0.1.2.apk
+"$sdk/apksigner" sign --ks private/key.p12 --ks-key-alias tesla-rokid --ks-pass file:private/pass --out out/Tesla-HUD-Rokid-v0.1.3.apk build/aligned.apk
+"$sdk/apksigner" verify --verbose --print-certs out/Tesla-HUD-Rokid-v0.1.3.apk
+"$sdk/zipalign" -c 4 out/Tesla-HUD-Rokid-v0.1.3.apk
+"$sdk/aapt" dump badging out/Tesla-HUD-Rokid-v0.1.3.apk | grep -E '^package:|^sdkVersion|^targetSdkVersion|^uses-permission|^native-code|^launchable-activity'
+sha256sum out/Tesla-HUD-Rokid-v0.1.3.apk
