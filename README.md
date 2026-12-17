@@ -2,14 +2,25 @@
 
 A standalone, read-only speed and battery display for Rokid AI Glasses (with display). It talks directly to the Tesla over Bluetooth LE. No Android phone, Tesla cloud account, Internet permission, or vehicle controls. This unofficial test app is not affiliated with Tesla or Rokid. The car's display remains primary. Test while parked; a passenger should operate the prototype in any moving test.
 
-## Install and use
+**Free download:** [Latest signed APK for Rokid AI Glasses](https://github.com/ShaBP/rokid-tesla-hud-private/releases/latest) · [All releases](https://github.com/ShaBP/rokid-tesla-hud-private/releases)
 
-- Install the signed APK through Hi Rokid Toolbox. Version 0.1.4 can replace earlier builds in place, preserving the saved VIN and existing vehicle key.
-- The HUD auto-connects when opened with a saved VIN and key. Tap **Menu**, slide the temple forward/back one item at a time, and tap to select. **Back** or **Close Menu** closes the panel without disconnecting; **Stop HUD** ends the connection. **Start HUD** retries manually.
-- First setup: choose **Scan VIN QR**. On iPhone, the local shortcut **Text** (17-character VIN) → **Generate QR Code** → **Quick Look** makes a scannable QR. Or use **Enter VIN** with a Bluetooth keyboard.
-- In an awake, parked car, choose **Pair read-only key**, then tap the authorized key card at the console and approve when prompted. The app requests Tesla's **Vehicle Monitor** role, not Driver or Owner. Choose **Start HUD** after first-time pairing.
-- Allow Nearby Devices and Precise Location while using the app if Android requests them for Bluetooth discovery. It never calls location APIs to read coordinates. BLE-0 means no scan results; BLE-1 means scans were seen without names; BLE-2 means names were detected but the VIN-derived Tesla beacon wasn't found.
-- Speed clears after 2.8 seconds without a reading. A large active-navigation reply can exceed the car's Bluetooth response limit on some firmware; compare parked operation with the route canceled.
+<img src="docs/tesla-hud-rokid.jpg" width="360" alt="Tesla HUD in use: 34 km/h, 96% battery, Live read only status, and the outlined Menu button">
+
+*Live speed and battery on the glasses over Bluetooth.*
+
+## First-time setup
+
+You need display-equipped **Rokid AI Glasses**, your Tesla's 17-character VIN, and an authorized physical Tesla key card. The VIN is on the Tesla touchscreen under **Controls → Software**. Keep the VIN QR private.
+
+1. Download the APK above and sideload it through **Hi Rokid Toolbox**. Launch **Tesla HUD Test** on the glasses. An Android phone isn't required.
+2. Tap **Menu → Scan VIN QR**. To make the QR on an iPhone, create a local shortcut with **Text** (paste the 17-character VIN only) → **Generate QR Code** → **Quick Look**. Run it and hold the QR in front of the glasses camera. Alternatively, use **Menu → Enter VIN** with a Bluetooth keyboard.
+3. Sit inside the **parked, awake** Tesla. Enable Bluetooth on the glasses. If Android asks, grant **Nearby Devices** and **Precise Location** while using the app so it can discover the car; the app never reads your coordinates. If scanning sees nothing, check that Location is enabled on the glasses.
+4. Select **Pair read-only key** inside Tesla HUD, not in the car's ordinary Bluetooth audio menu. When the glasses ask, tap the authorized Tesla key card on the car's NFC reader and approve the key on the Tesla touchscreen. The requested role is **Vehicle Monitor**: it can read vehicle data but cannot control the car.
+5. Tap **Start HUD**. While parked, expect 0 km/h and a battery percentage matching the Tesla. On later launches the glasses try to reconnect automatically; no need to pair again. When updating the APK, install over the old version to retain your settings and pairing.
+
+Slide the temple to highlight a menu item and tap to activate it. **Back** closes the menu without disconnecting; **Stop HUD** ends the session. Speed blanks after 2.8 seconds without fresh data. Do not rely on the HUD as your speedometer or operate it while driving. To remove the app's key, use the Tesla's Locks screen; leave your regular keys in place.
+
+**Troubleshooting:** BLE-0 means the glasses received no scan results; BLE-1 means scans were seen without names; BLE-2 means Bluetooth names were detected but no matching Tesla beacon was found. Check that the car is awake and the VIN was entered correctly. If navigation triggers an oversized DriveState reply, test with the route canceled while parked. Tested on one Model 3; support varies with vehicle and firmware.
 
 ## Architecture and privacy
 
