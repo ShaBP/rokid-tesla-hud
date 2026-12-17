@@ -176,6 +176,7 @@ public class Hud extends Activity {
   Screen(){super(Hud.this);setFocusableInTouchMode(true);setBackgroundColor(Color.BLACK);}
   @Override protected void onDraw(Canvas root){
    super.onDraw(root);Canvas c=root;float scale=Math.min(getWidth()/480f,getHeight()/640f);c.save();c.translate((getWidth()-480*scale)/2,(getHeight()-640*scale)/2);c.scale(scale,scale);
+   c.translate(0,-15f); // Shift the whole HUD in the 480 × 640 design space.
    long now=SystemClock.elapsedRealtime();boolean live=lastSpeed>0&&now-lastSpeed<2800&&!Float.isNaN(speed);
    boolean batt=lastBattery>0&&now-lastBattery<55000&&!Float.isNaN(battery);
    String s=msg;
