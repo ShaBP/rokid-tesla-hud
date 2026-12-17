@@ -1,0 +1,9 @@
+/build/
+/deps/
+/out/
+/private/
+*.apk
+*.p12
+*.jks
+*.keystore
+.env*

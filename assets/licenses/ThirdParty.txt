@@ -1,0 +1,3 @@
+Tesla vehicle-command (Tesla, Inc. and contributors), commit c5bdbc35ed54bd62d68b0db997c189b6fdffbf2f; Apache-2.0.
+ZXing Core 3.5.3 (ZXing authors and contributors); Apache-2.0.
+App code uses the upstream Tesla protocol through a custom Android BLE transport.
