@@ -12,7 +12,7 @@ A standalone, read-only speed and battery display for Rokid AI Glasses (with dis
 
 You need display-equipped **Rokid AI Glasses**, your Tesla's 17-character VIN, and an authorized physical Tesla key card. The VIN is on the Tesla touchscreen under **Controls → Software**. Keep the VIN QR private.
 
-1. Download the APK above and sideload it through **Hi Rokid Toolbox**. Launch **Tesla HUD Test** on the glasses. An Android phone isn't required.
+1. Download the APK above and sideload it through **Hi Rokid Toolbox**. On the glasses, open **Tesla HUD** using the Tesla **T** icon. An Android phone isn't required.
 2. Tap **Menu → Scan VIN QR**. To make the QR on an iPhone, create a local shortcut with **Text** (paste the 17-character VIN only) → **Generate QR Code** → **Quick Look**. Run it and hold the QR in front of the glasses camera. Alternatively, use **Menu → Enter VIN** with a Bluetooth keyboard.
 3. Sit inside the **parked, awake** Tesla. Enable Bluetooth on the glasses. If Android asks, grant **Nearby Devices** and **Precise Location** while using the app so it can discover the car; the app never reads your coordinates. If scanning sees nothing, check that Location is enabled on the glasses.
 4. Select **Pair read-only key** inside Tesla HUD, not in the car's ordinary Bluetooth audio menu. When the glasses ask, tap the authorized Tesla key card on the car's NFC reader and approve the key on the Tesla touchscreen. The requested role is **Vehicle Monitor**: it can read vehicle data but cannot control the car.
