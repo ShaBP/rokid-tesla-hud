@@ -44,3 +44,5 @@ Physical 0.1.1 test confirmed pairing, speed, and battery. Host checks cover 0.1
 In 0.1.3 the collapsed overlay sits lower, with a 20% shorter outlined Menu button and the status immediately above it. Expanded menu layout and Bluetooth behavior are unchanged.
 
 In 0.1.4 all HUD elements move 15 pixels upward in the 480 × 640 design space; dimensions and relative spacing are unchanged.
+
+In the 0.1.5 test build, the small “Rokid” battery icon and percentage at the far right show the glasses’ own charge independently of the Tesla. A dash means the glasses did not report a battery level.
