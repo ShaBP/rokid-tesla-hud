@@ -2,7 +2,7 @@
 
 A standalone, read-only speed and battery display for Rokid AI Glasses (with display). It talks directly to the Tesla over Bluetooth LE. No Android phone, Tesla cloud account, Internet permission, or vehicle controls. This unofficial test app is not affiliated with Tesla or Rokid. The car's display remains primary. Test while parked; a passenger should operate the prototype in any moving test.
 
-**Free download:** [Latest signed APK for Rokid AI Glasses](https://github.com/ShaBP/rokid-tesla-hud-private/releases/latest) · [All releases](https://github.com/ShaBP/rokid-tesla-hud-private/releases)
+**Free download:** [Latest signed APK for Rokid AI Glasses](https://github.com/ShaBP/rokid-tesla-hud/releases/latest) · [All releases](https://github.com/ShaBP/rokid-tesla-hud/releases)
 
 <img src="docs/tesla-hud-rokid.jpg" width="360" alt="Tesla HUD in use: 34 km/h, 96% battery, Live read only status, and the outlined Menu button">
 
